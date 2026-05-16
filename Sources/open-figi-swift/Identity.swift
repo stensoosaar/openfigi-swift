@@ -194,7 +194,7 @@ public struct Identity: Sendable {
 	}
 }
 
-extension Identity: Encodable{
+extension Identity: Codable{
 
 	enum CodingKeys: String, CodingKey {
 		case type = "idType"
@@ -205,6 +205,12 @@ extension Identity: Encodable{
 		var container = encoder.container(keyedBy: CodingKeys.self)
 		try container.encode(self.type, forKey: .type)
 		try container.encode(self.value, forKey: .value)
+	}
+	
+	public init(from decoder: any Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		self.type = try container.decode(IDType.self, forKey: .type)
+		self.value = try container.decode(String.self, forKey: .value)
 	}
 	
 }
