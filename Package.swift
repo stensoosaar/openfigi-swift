@@ -16,7 +16,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "OpenFIGI"
+            name: "OpenFIGI",
         ),
     ],
     swiftLanguageModes: [.v6]

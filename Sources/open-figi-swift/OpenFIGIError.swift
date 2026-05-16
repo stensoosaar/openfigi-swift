@@ -11,7 +11,8 @@ public enum OpenFIGIError: Error {
     case httpError(statusCode: Int, data: Data)
 	case decodingFailed(DecodingError)
 	case encodingFailed(EncodingError)
-    case requestFailed(URLError)
+    case requestFailed(String)
+	case notFound(String)
 	case badURL(URL)
     case unknown(Error)
 }

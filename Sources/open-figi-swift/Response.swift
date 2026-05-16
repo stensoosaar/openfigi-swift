@@ -21,7 +21,9 @@ public struct Response: Sendable, Codable {
 		public let securityDescription: String?
 	}
 	
-	public let data: [Payload]
+	public let data: [Payload]?
+	public let warning: String?  
+	public let error: String?
 	public let next: String?
-	
+
 }

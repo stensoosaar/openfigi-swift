@@ -8,5 +8,5 @@
 
 public struct MappingResult: Sendable {
 	public let request: Request
-	public let result: Result<Response, Error>
+	public let result: Result<[Response.Payload], Error>
 }
