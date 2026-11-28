@@ -1,21 +1,16 @@
 //
-//  MapRequest.swift
+//  Parameters.swift
 //  open-figi-swift
 //
-//  Created by Sten Soosaar on 04.04.2026.
+//  Created by Sten Soosaar on 18.05.2026.
 //
+
 
 
 import Foundation
 
-	
-public struct Request: Sendable{
-		
-	/**
-	Type of third party identifier.
-	*/
-	public var id: Identity
-	
+
+public struct Parameters: Sendable{
 	/**
 	 Exchange code of the desired instrument(s)
 	 */
@@ -29,7 +24,7 @@ public struct Request: Sendable{
 	/**
 	 Market sector description of the desired instrument(s).
 	 */
-	public var marketSecDef: MarketSecDef?
+	public var marketSecDes: MarketSecDes?
 	
 	/**
 	 Security type of the desired instrument(s)
@@ -81,50 +76,16 @@ public struct Request: Sendable{
 	
 	/**State code of the desired instrument(s).*/
 	public var stateCode: String?
+
 	
-	
-	public init(
-		id: Identity,
-		exchange: Exchange? = nil,
-		currency: String? = nil,
-		marketSecDef: MarketSecDef? = nil,
-		securityType: String? = nil,
-		securityType2: String? = nil,
-		includeUnlistedEquities: Bool? = nil,
-		optionType: OptionType? = nil,
-		strike: ClosedRange<Double>? = nil,
-		contractSize: ClosedRange<Double>? = nil,
-		coupon: ClosedRange<Double>? = nil,
-		expiration: DateInterval? = nil,
-		maturity: DateInterval? = nil,
-		stateCode: String? = nil
-	) {
-		self.id = id
-		self.exchange = exchange
-		self.currency = currency
-		self.marketSecDef = marketSecDef
-		self.securityType = securityType
-		self.securityType2 = securityType2
-		self.includeUnlistedEquities = includeUnlistedEquities
-		self.optionType = optionType
-		self.strike = strike
-		self.contractSize = contractSize
-		self.coupon = coupon
-		self.expiration = expiration
-		self.maturity = maturity
-		self.stateCode = stateCode
-	}
-		
 }
 
 
-
-extension Request: Encodable {
+extension Parameters: Encodable {
 
 	enum CodingKeys: String, CodingKey {
-		case idType, idValue
-		case exchCode, micCode, currency
-		case marketSecDef
+		case currency
+		case marketSecDes
 		case securityType, securityType2
 		case includeUnlistedEquities
 		case optionType
@@ -142,42 +103,39 @@ extension Request: Encodable {
 		
 		var container = encoder.container(keyedBy: CodingKeys.self)
 
-		try id.encode(to: encoder)
 		if let exchange = exchange{ try exchange.encode(to: encoder) }
 		
 		try container.encodeIfPresent(currency, forKey: .currency)
-		try container.encodeIfPresent(marketSecDef?.rawValue, forKey: .marketSecDef)
+		try container.encodeIfPresent(marketSecDes?.rawValue, forKey: .marketSecDes)
 		try container.encodeIfPresent(securityType, forKey: .securityType)
 		try container.encodeIfPresent(securityType2, forKey: .securityType2)
 		try container.encodeIfPresent(optionType?.rawValue, forKey: .optionType)
 
-		if let includeUnlistedEquities = includeUnlistedEquities {
-			try container.encodeIfPresent(includeUnlistedEquities, forKey: .includeUnlistedEquities)
-		}
+		try container.encodeIfPresent(includeUnlistedEquities, forKey: .includeUnlistedEquities)
 		
 		if let range = strike {
-			let (upper, lower) = encodeNumericRange(range)
-			try container.encode([lower, upper], forKey: .strike)
+			let bounds = encodeNumericRange(range)
+			try container.encode([bounds.lower, bounds.upper], forKey: .strike)
 		}
 		
 		if let range = contractSize {
-			let (upper, lower) = encodeNumericRange(range)
-			try container.encode([lower, upper], forKey: .contractSize)
+			let bounds = encodeNumericRange(range)
+			try container.encode([bounds.lower, bounds.upper], forKey: .contractSize)
 		}
 		
 		if let range = coupon {
-			let (upper, lower) = encodeNumericRange(range)
-			try container.encode([lower, upper], forKey: .coupon)
+			let bounds = encodeNumericRange(range)
+			try container.encode([bounds.lower, bounds.upper], forKey: .coupon)
 		}
 		
 		if let interval = expiration {
-			let (upper, lower) = encodeDateInterval(interval, formatter: dateFormatter)
-			try container.encode([lower, upper], forKey: .expiration)
+			let bounds = encodeDateInterval(interval, formatter: dateFormatter)
+			try container.encode([bounds.lower, bounds.upper], forKey: .expiration)
 		}
 
 		if let interval = maturity {
-			let (upper, lower) = encodeDateInterval(interval, formatter: dateFormatter)
-			try container.encode([lower, upper], forKey: .maturity)
+			let bounds = encodeDateInterval(interval, formatter: dateFormatter)
+			try container.encode([bounds.lower, bounds.upper], forKey: .maturity)
 		}
 
 		if let stateCode = stateCode {
@@ -186,8 +144,9 @@ extension Request: Encodable {
 	}
 	
 	private func encodeNumericRange(_ range: ClosedRange<Double>) -> (lower:Double?, upper: Double?) {
-		let lowerBoundTest = (range.lowerBound <= -Double.greatestFiniteMagnitude || range.lowerBound.isInfinite)
-		let upperBoundTest =  (range.upperBound >= Double.greatestFiniteMagnitude || range.upperBound.isInfinite)
+		// an open end is written as null: an infinite bound, or one at the end of the Double range
+		let lowerBoundTest = range.lowerBound <= -Double.greatestFiniteMagnitude
+		let upperBoundTest = range.upperBound >= Double.greatestFiniteMagnitude
 		let lower: Double? = lowerBoundTest ? nil : range.lowerBound
 		let upper: Double? = upperBoundTest ? nil : range.upperBound
 		return (lower, upper)

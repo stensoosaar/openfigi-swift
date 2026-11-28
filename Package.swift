@@ -17,6 +17,12 @@ let package = Package(
     targets: [
         .target(
             name: "OpenFIGI",
+            path: "Sources/open-figi-swift"
+        ),
+        .testTarget(
+            name: "OpenFIGITests",
+            dependencies: ["OpenFIGI"],
+            path: "Tests/OpenFIGITests"
         ),
     ],
     swiftLanguageModes: [.v6]
