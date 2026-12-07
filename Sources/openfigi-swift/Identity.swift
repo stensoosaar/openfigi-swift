@@ -97,14 +97,14 @@ public enum IDType: String, Sendable, Codable {
 	
 	/**
 	 Composite Financial Instrument Global Identifier
-	 - The Composite Financial Instrument Global Identifier (FIGI) enables users to link multiple FIGIs at the trading venue level within the same country or market in rder to obtain an aggregated view for an instrument within that country or market.
+	 - The Composite Financial Instrument Global Identifier (FIGI) enables users to link multiple FIGIs at the trading venue level within the same country or market in order to obtain an aggregated view for an instrument within that country or market.
 	 Example: [{"idType":"COMPOSITE_ID_BB_GLOBAL", "idValue":"BBG000BLNNH6"}]
 	 */
 	case COMPOSITE_BB_GLOBAL = "COMPOSITE_ID_BB_GLOBAL"
 	
 	/**
 	 Share Class Financial Instrument Global Identifier
-	 - A Share Class level Financial Instrument Global Identifier is assigned to an instrument that is traded in more than one country. This enables users to link ultiple Composite FIGIs for the same instrument in order to obtain an aggregated view for that instrument across all countries (globally).
+	 - A Share Class level Financial Instrument Global Identifier is assigned to an instrument that is traded in more than one country. This enables users to link multiple Composite FIGIs for the same instrument in order to obtain an aggregated view for that instrument across all countries (globally).
 	 Example:
 	 [{"idType":"ID_BB_GLOBAL_SHARE_CLASS_LEVEL", "idValue":"BBG001S5S399"}]
 	 */
@@ -112,7 +112,7 @@ public enum IDType: String, Sendable, Codable {
 	
 	/**
 	 Financial Instrument Global Identifier (FIGI)
-	 - An identifier that is assigned to instruments of all asset classes and is unique to an individual instrument. Once issued, the FIGI assigned to an instrument ill not change.
+	 - An identifier that is assigned to instruments of all asset classes and is unique to an individual instrument. Once issued, the FIGI assigned to an instrument will not change.
 	 Example:
 	 [{"idType":"ID_BB_GLOBAL", "idValue":"BBG0000362Y4"}]
 	 */

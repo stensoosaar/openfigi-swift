@@ -41,9 +41,10 @@ public struct Parameters: Sendable{
 	
 	public var optionType: OptionType?
 	
-	/**	Will find instruments whose contract size falls in an interval.
+	/**
+	 Will find instruments whose contract strike falls in an interval.
 	 At least one entry must be a Number .
-		When both are Number s, it is required that a <= b, also, [a, null] is equivalent to the interval [a, ∞)
+	 -Note: When both are Number s, it is required that a <= b, also, [a, null] is equivalent to the interval [a, ∞)
 	 */
 	public var strike: ClosedRange<Double>?
 	
