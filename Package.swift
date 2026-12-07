@@ -4,7 +4,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "open-figi-swift",
+    name: "openfigi-swift",
 	platforms: [
 		.macOS(.v14)
 	],
@@ -17,7 +17,7 @@ let package = Package(
     targets: [
         .target(
             name: "OpenFIGI",
-            path: "Sources/open-figi-swift"
+            path: "Sources/openfigi-swift"
         ),
         .testTarget(
             name: "OpenFIGITests",

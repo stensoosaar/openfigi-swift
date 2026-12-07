@@ -1,6 +1,6 @@
 //
 //  Collection+Chunk.swift
-//  open-figi-swift
+//  openfigi-swift
 //
 //  Created by Sten Soosaar on 16.05.2026.
 //

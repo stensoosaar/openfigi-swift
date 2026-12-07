@@ -1,5 +1,7 @@
 # OpenFIGI SWIFT
-'Financial Instrument Global Identifier' is an open data standard defined by the financial industry to consistently identify financial instruments regardless of asset class.
+
+**Financial Instrument Global Identifier** is an open data standard defined by the financial industry to consistently identify financial instruments regardless of asset class.
+This library wraps OpenFIGI mapping and search requests in Swift with `AsyncThrowingStream`, automatic batching, rate limiting, per-task error handling.
 
 ## Usage
 

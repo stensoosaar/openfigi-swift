@@ -1,6 +1,6 @@
 //
 //  Exchange.swift
-//  open-figi-swift
+//  openfigi-swift
 //
 //  Created by Sten Soosaar on 04.04.2026.
 //

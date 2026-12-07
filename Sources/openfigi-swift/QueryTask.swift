@@ -1,27 +1,24 @@
 //
-//  Request.swift
-//  open-figi-swift
+//  QueryTask.swift
+//  openfigi-swift
 //
-//  Created by Sten Soosaar on 04.04.2026.
+//  Created by Sten Soosaar on 02.09.2026.
 //
-
 
 import Foundation
 
 
-
+public struct QueryTask: TaskRequest, Sendable{
 	
-public struct MappingTask: TaskRequest{
-		
-	/**
-	Type of third party identifier.
-	*/
-	public var id: Identity
+	public var query: String
 	
 	public var parameters: Parameters
-		
+	
+	/// The `next` token of the previous page; nil for the first one. `Service.perform` sets it while it pages.
+	public var start: String?
+	
 	public init(
-		id: Identity,
+		query: String,
 		exchange: Exchange? = nil,
 		currency: String? = nil,
 		marketSecDes: MarketSecDes? = nil,
@@ -36,7 +33,7 @@ public struct MappingTask: TaskRequest{
 		maturity: DateInterval? = nil,
 		stateCode: String? = nil
 	) {
-		self.id = id
+		self.query = query
 		self.parameters = Parameters()
 		self.parameters.exchange = exchange
 		self.parameters.currency = currency
@@ -52,21 +49,22 @@ public struct MappingTask: TaskRequest{
 		self.parameters.maturity = maturity
 		self.parameters.stateCode = stateCode
 	}
-		
 }
 
-extension MappingTask: Encodable {
+
+
+
+extension QueryTask: Encodable {
 
 	enum CodingKeys: String, CodingKey {
-		case idType, idValue
+		case query, start
 	}
 	
 	public func encode(to encoder: Encoder) throws {
-		try id.encode(to: encoder)
+		var container = encoder.container(keyedBy: CodingKeys.self)
+		try container.encode(query, forKey: .query)
+		try container.encodeIfPresent(start, forKey: .start)
 		try parameters.encode(to: encoder)
 	}
 		
 }
-
-
-

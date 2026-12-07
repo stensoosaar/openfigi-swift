@@ -1,4 +1,9 @@
-// Service.swift
+//
+//  Service.swift
+//  openfigi-swift
+//
+//  Created by Sten Soosaar on 04.04.2026.
+//
 
 import Foundation
 

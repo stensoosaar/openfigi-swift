@@ -1,6 +1,6 @@
 //
 //  Parameters.swift
-//  open-figi-swift
+//  openfigi-swift
 //
 //  Created by Sten Soosaar on 18.05.2026.
 //
