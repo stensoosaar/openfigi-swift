@@ -43,8 +43,7 @@ for try await response in Service.mapping(tasks: tasks).perform(apiKey: key) {
 
 ## Asset model
 
-
-### Equity Model
+### Equities
 Equities get three levels of FIGI.
 ```
 SHARE CLASS FIGI  (global — links same share class across all countries)
@@ -69,7 +68,7 @@ SHARE CLASS FIGI  (global — links same share class across all countries)
         └── FIGI  IBM MM venue-level
 ```
 
-### Option Model
+### Options
 Equity Options get a FIGI at the Composite level and at the Trading Venue level. The same strike can be issued by multiple trading venues.
 ```
 COMPOSITE FIGI  (strike/expiry identity — one per unique contract spec)
@@ -86,7 +85,7 @@ NOTE: no Share Class FIGI for options
       shareClassFIGI = null  always
 ```
 
-### Futures Model
+### Futures
 For all asset classes other than equities and equity options, only one FIGI gets assigned per security. Generic Futures are assigned a FIGI. 
 Each additional contract added (each expiration leg) gets its own FIGI.
 ```
@@ -105,4 +104,14 @@ NOTE: compositeFIGI = null  (no composite level for futures)
 ```
 
 ### Forex
+Spot foreign exchange (FX) pairs and currency crosses follow the single-FIGI rule for non-equity, non-option instruments: each tradable currency pair/convention receives a venue or market FIGI without a Share Class or Composite hierarchy.
+- **Filtering:** Because spot FX is over-the-counter (OTC) and fragmented across liquidity venues and feeds, filter mapping/search tasks with `currency`, `securityType` / `securityType2` (such as FX / currency types), or `exchange` when narrowing results.
 
+```
+FIGI  (currency pair / market quote feed — single level per instrument)
+│  e.g. EUR/USD or USD/JPY quote/market instrument
+│       unique FIGI per pair and reporting/execution venue or feed
+│
+NOTE: compositeFIGI = null  (no country composite level for spot FX)
+shareClassFIGI = null  (no share class level for FX)
+```
