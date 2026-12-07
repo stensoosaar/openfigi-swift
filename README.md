@@ -15,11 +15,17 @@ let tasks = [
 for try await response in Service.mapping(tasks: tasks).perform(apiKey: key) {
 	let task = response.request as! MappingTask
 	switch response.result {
-	case .success(let matches):          // [Payload]: figi, compositeFIGI, shareClassFIGI, ticker, exchCode, ...
+
+	// [Payload]: figi, compositeFIGI, shareClassFIGI, ticker, exchCode, ...
+	case .success(let matches):          
 		print(task.id.value, matches.map(\.figi))
-	case .failure(OpenFIGIError.notFound(let why)):   // OpenFIGI had no match ("No identifier found.")
+
+	// OpenFIGI had no match ("No identifier found.")
+	case .failure(OpenFIGIError.notFound(let why)):   
 		print(task.id.value, why)
-	case .failure(let error):            // that job was rejected, for example "Invalid idValue format."
+
+	// task was rejected, for example "Invalid idValue format."
+	case .failure(let error):            
 		print(task.id.value, error)
 	}
 }
